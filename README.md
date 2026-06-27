@@ -1,39 +1,50 @@
-<!--
-This README describes the package. If you publish this package to pub.dev,
-this README's contents appear on the landing page for your package.
+# Base IdP Dart SDK
 
-For information about how to write a good package README, see the guide for
-[writing package pages](https://dart.dev/tools/pub/writing-package-pages).
+The official Dart SDK for integrating with Square Experience Cloud's Base Identity Provider.
 
-For general information about developing packages, see the Dart guide for
-[creating packages](https://dart.dev/tools/pub/create-packages)
-and the Flutter guide for
-[developing packages and plugins](https://flutter.dev/to/develop-packages).
--->
+## Overview
 
-TODO: Put a short description of the package here that helps potential users
-know whether this package might be useful for them.
+This package provides a secure and easy way to interact with the Square Experience Base IdP in your Dart and Flutter applications. It handles:
+
+- OAuth 2.0 Authorization Code flow with PKCE
+- Token exchange and rotation
+- Local PASETO v4.public token validation (using Ed25519)
+- Fetching and caching IdP public keys
 
 ## Features
 
-TODO: List what your package can do. Maybe include images, gifs, or videos.
+- **Secure by Default:** Utilizes PASETO instead of JWT for strict cryptographic safety.
+- **Cross-Platform:** Works seamlessly in pure Dart servers, CLIs, and Flutter apps (iOS, Android, Web, macOS, Windows, Linux).
+- **Auto-Refresh:** Automatically handles token rotation before expiration.
 
-## Getting started
+## Getting Started
 
-TODO: List prerequisites and provide or point to information on how to
-start using the package.
+Add `base_idp_dart` to your `pubspec.yaml`:
+
+```yaml
+dependencies:
+  base_idp_dart: ^1.0.0
+```
 
 ## Usage
 
-TODO: Include short and useful examples for package users. Add longer examples
-to `/example` folder.
-
 ```dart
-const like = 'sample';
+import 'package:base_idp_dart/base_idp_dart.dart';
+
+void main() async {
+  final authClient = BaseIdpClient(
+    issuer: 'https://authlayer.squareexp.com',
+    clientId: 'your-client-id',
+    redirectUri: 'your-app://callback',
+    scopes: ['openid', 'profile', 'myproduct:read'],
+  );
+
+  // Example: Validating a PASETO token locally
+  final isValid = await authClient.verifyToken(pasetoToken);
+  print('Token is valid: $isValid');
+}
 ```
 
-## Additional information
+## Additional Information
 
-TODO: Tell users more about the package: where to find more information, how to
-contribute to the package, how to file issues, what response they can expect
-from the package authors, and more.
+For complete documentation on the Base IdP architecture and API surface, refer to the Square Experience Cloud developer docs. To report bugs or request features, please open an issue in this repository.
